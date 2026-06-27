@@ -1,0 +1,98 @@
+/* ===== 고양이 댄싱 애니메이션 정의 ===== */
+
+/* 메인 춤 동작: 좌우 흔들기 + 점프 + 회전 + 크기 변화 조합 */
+@keyframes cat-dance {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateY(-6px) rotate(-8deg) scale(1.02);
+  }
+  30% {
+    transform: translateY(-28px) rotate(0deg) scale(1.06);
+  }
+  45% {
+    transform: translateY(-6px) rotate(8deg) scale(1.02);
+  }
+  60% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  75% {
+    transform: translateY(-14px) rotate(6deg) scale(1.03);
+  }
+  90% {
+    transform: translateY(-4px) rotate(-6deg) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+/* 바닥 그림자: 점프에 맞춰 크기/투명도 변화 */
+@keyframes shadow-pulse {
+  0%,
+  60%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.28;
+  }
+  30% {
+    transform: scaleX(0.6);
+    opacity: 0.12;
+  }
+  75% {
+    transform: scaleX(0.82);
+    opacity: 0.2;
+  }
+}
+
+/* 배경 음표가 떠오르는 효과 */
+@keyframes note-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-160px) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* 타이틀 그라데이션 흐름 */
+@keyframes title-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* ===== 적용 클래스 ===== */
+
+.cat-stage__cat {
+  /* GPU 가속 힌트 */
+  will-change: transform;
+  transform-origin: center bottom;
+}
+
+.cat-stage__cat.is-dancing {
+  animation: cat-dance 1.2s ease-in-out infinite;
+}
+
+.cat-stage__shadow {
+  will-change: transform, opacity;
+  transform-origin: center;
+}
+
+.cat-stage__shadow.is-dancing {
+  animation: shadow-pulse 1.2s ease-in-out infinite;
+}
+
+.cat-stage__note {
+  will-change: transform, opacity;
+  animation: note-float 2.4s ease-in infinite;
+}
